@@ -1,0 +1,35 @@
+{# A piece without a picture still works: it gets a plain dark tile in the list. #}
+{% macro art(slug, w, h) %}
+{%- set f = "art/" ~ slug ~ ".jpg" -%}
+{%- set cut = get_image_metadata(path="art/" ~ slug ~ ".png", allow_missing=true) -%}
+{%- if cut is object -%}{%- set f = "art/" ~ slug ~ ".png" -%}{%- endif -%}
+{%- set found = get_image_metadata(path=f, allow_missing=true) -%}
+{%- if found is object -%}
+{%- set i = resize_image(path=f, width=w * 2, height=h * 2, op="fill", format="webp", quality=86) -%}
+<img class="art" src="{{ i.url | replace(from=config.base_url, to="") }}" width="{{ w }}" height="{{ h }}" alt="" decoding="async">
+{%- elif w < 100 -%}<i class="art blank"></i>
+{%- endif -%}
+{%- endmacro %}
+
+{# The small square beside a title on the front page. art/small/ holds an optional close-up;
+   without one the main picture is cropped, and without any picture it is a plain dark square. #}
+{% macro thumb(slug) %}
+{%- set f = "art/small/" ~ slug ~ ".jpg" -%}
+{%- set cut = get_image_metadata(path="art/small/" ~ slug ~ ".png", allow_missing=true) -%}
+{%- if cut is object -%}{%- set f = "art/small/" ~ slug ~ ".png" -%}{%- endif -%}
+{%- set close = get_image_metadata(path=f, allow_missing=true) -%}
+{%- if close is not object -%}{%- set f = "art/" ~ slug ~ ".jpg" -%}{%- endif -%}
+{%- set found = get_image_metadata(path=f, allow_missing=true) -%}
+{%- if found is object -%}
+{%- set i = resize_image(path=f, height=128, op="fit_height", format="webp", quality=88) -%}
+<img class="thumb" src="{{ i.url | replace(from=config.base_url, to="") }}" width="56" height="56" alt="" decoding="async">
+{%- else -%}<i class="thumb"></i>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro when(page) %}
+{%- if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format="%B %-d, %Y") }}</time>{% elif page.description %}<span>{{ page.description }}</span>{% endif -%}
+{% endmacro %}
+
+{# His words, without the still images he used on the old site. Videos stay. #}
+{% macro words(html) %}{{ html | regex_replace(pattern=`(<p>)?\s*<img src="/[^>]*>\s*(</p>)?`, rep="") | safe }}{% endmacro %}

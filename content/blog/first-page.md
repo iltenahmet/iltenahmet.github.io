@@ -1,6 +1,7 @@
 +++
 title = "Wow, such empty!"
 date = 2024-02-03
+draft = true
 template = "page.html"
 +++
 

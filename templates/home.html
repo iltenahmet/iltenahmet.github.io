@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block kind %}front{% endblock %}
+{% block bar %}{% endblock %}
+{% block main %}
+{% set about = get_page(path="about-me/about-me.md") %}
+{% set intro = m::words(html=about.content) | split(pat="</p>") | first %}
+{% set portfolio = get_section(path="portfolio/_index.md") %}
+{% set blog = get_section(path="blog/_index.md") %}
+<div class="who">
+  <h1>{{ config.extra.author }}</h1>
+  {{ intro | safe }}</p>
+  <p class="more"><a href="/about-me/">about me</a></p>
+</div>
+<div class="index">
+  <section>
+    <h2><a href="/portfolio/">portfolio</a></h2>
+    <ul>{% for p in portfolio.pages %}<li><a href="{{ p.path }}">{{ m::thumb(slug=p.slug) }}<span>{{ p.title }}</span></a></li>{% endfor %}</ul>
+  </section>
+  <section>
+    <h2><a href="/blog/">blog</a></h2>
+    <ul>{% for p in blog.pages %}<li><a href="{{ p.path }}">{{ m::thumb(slug=p.slug) }}<span>{{ p.title }}</span></a></li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

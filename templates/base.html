@@ -1,0 +1,42 @@
+{% import "macros.html" as m %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03050b">
+<title>{% block title %}{{ config.title }}{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2303050b'/%3E%3Cpath d='M21 5a11 11 0 0 1 0 22 14 14 0 0 0 0-22z' fill='%23f3b341'/%3E%3C/svg%3E">
+<link rel="canonical" href="{{ current_url | default(value=config.base_url) | safe }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% if page is defined %}{{ page.title }} | {% endif %}{{ config.title }}">
+<meta property="og:url" content="{{ current_url | default(value=config.base_url) | safe }}">
+<link rel="stylesheet" href="{{ get_url(path="fonts.css", cachebust=true) | safe }}">
+<link rel="stylesheet" href="{{ get_url(path="style.css", cachebust=true) | safe }}">
+<script src="{{ get_url(path="chase.js", cachebust=true) | safe }}" defer blocking="render"></script>
+<script data-goatcounter="https://{{ config.extra.goat_counter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="{% block kind %}{% endblock %}">
+{% block bar %}<header class="bar">
+  <a class="me" href="/">{{ config.extra.author }}</a>
+  <nav aria-label="Main">
+  {%- for i in config.extra.menu %}
+    <a href="{{ i.path }}"{% if current_path is defined and current_path is starting_with(i.path) %} aria-current="page"{% endif %}>{{ i.name }}</a>
+  {%- endfor %}
+  </nav>
+</header>{% endblock %}
+<main>{% block main %}{% endblock %}</main>
+<div class="track" aria-hidden="true"><i class="glow"></i><canvas width="240" height="240"></canvas></div>
+<footer class="end">
+  <ul>
+  {%- for i in config.extra.elsewhere %}
+    <li><a href="{{ i.url | safe }}" target="_blank" rel="noopener noreferrer">{{ i.name }}</a></li>
+  {%- endfor %}
+  </ul>
+  <p>© {{ now() | date(format="%Y") }} {{ config.extra.author }}</p>
+</footer>
+<i class="sky" aria-hidden="true"><canvas></canvas></i>
+<i class="aura" aria-hidden="true"></i>
+<i class="spark" aria-hidden="true"><b></b></i>
+</body>
+</html>

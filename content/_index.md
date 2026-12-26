@@ -1,4 +1,3 @@
 +++
-redirect_to = "/about-me"
+template = "home.html"
 +++
-

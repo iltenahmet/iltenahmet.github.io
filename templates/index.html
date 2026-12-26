@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if section.path == "/blog/" %}Blog{% elif section.path == "/portfolio/" %}Portfolio{% else %}{{ section.title }}{% endif %} | {{ config.title }}{% endblock %}
+{% block kind %}{% if section.path == "/about-me/" %}about{% else %}list{% endif %}{% endblock %}
+{% block main %}
+{%- if section.path == "/about-me/" %}
+<header class="me-head"><h1>{{ section.title }}</h1><img src="/me.jpg" width="240" height="240" alt="{{ config.extra.author }}"></header>
+<div class="prose">{% for p in section.pages %}{{ m::words(html=p.content) }}{% endfor %}</div>
+{%- else %}
+<h1>{% if section.path == "/blog/" %}blog{% else %}portfolio{% endif %}</h1>
+<ul class="rows">
+{%- for p in section.pages %}
+  <li><a href="{{ p.path }}">{{ m::art(slug=p.slug, w=80, h=45) }}<b>{{ p.title }}</b>{{ m::when(page=p) }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{% endblock %}

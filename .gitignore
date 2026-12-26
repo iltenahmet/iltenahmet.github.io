@@ -34,3 +34,5 @@ shell.nix
 .vs
 .DS_Store
 
+# pictures Zola resizes while building
+static/processed_images
