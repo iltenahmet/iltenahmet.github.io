@@ -1,0 +1,142 @@
+/* One Light
+   Normal proportions: one 62rem frame, one 41rem reading column, small pictures.
+   One small script, on the front page only: chase.js. */
+
+@font-face { font-family: Instrument; src: url(/fonts/instrument-sans-latin-wdth-italic.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: italic; font-display: swap; }
+
+:root { --night: #03050b; --white: #ece8e0; --mist: #949cb0; --gold: #f0b040; --line: #1b2338; --him: 120px; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { scrollbar-gutter: stable; background: var(--night); -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.6 Instrument, system-ui, sans-serif; color: var(--white); max-width: 65rem; min-height: 100vh; min-height: 100svh; margin-inline: auto; padding-inline: 1.5rem; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a { transition: color .15s; }
+a:hover { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--gold); color: var(--night); }
+h1, h2 { font-weight: 600; font-stretch: 82%; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.2vw, 3rem); }
+h2 { font-size: 1.35rem; }
+h2 a { text-decoration: none; }
+ul { list-style: none; padding: 0; }
+time, .when, .rows span { color: var(--mist); font-size: .9375rem; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.6rem; padding-block: 1.5rem 2.6rem; }
+.bar a { text-decoration: none; }
+.bar .me { font-weight: 600; margin-right: auto; }
+.bar nav { display: flex; gap: 2rem; }
+.bar [aria-current] { color: var(--gold); }
+
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; position: relative; padding-block: 1.3rem 1.6rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+.end ul { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.end a { text-decoration: none; }
+.end p { color: var(--mist); }
+
+.front main { display: grid; grid-template-columns: 4fr 7fr; grid-template-rows: 1fr auto 1.3fr; gap: 0 4rem; padding-top: 1.5rem; }
+.front .who, .front .index { grid-row: 2; }
+.front .who h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* not shown: only for search engines and screen readers */
+.front .who p { font-size: 1.1875rem; line-height: 1.5; }
+.front .who .more { margin-top: 1.2rem; font-size: 1.0625rem; }
+.index { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.5rem; }
+.index h2 { color: var(--gold); margin-bottom: .8rem; }
+.index li a { display: flex; align-items: center; gap: .8rem; padding-block: .13rem; line-height: 1.25; text-decoration: none; }
+.thumb[src*="terminal-x"] { background: none; }
+.thumb { flex: none; width: 56px; height: 56px; object-fit: cover; object-position: 80% 50%; border-radius: 4px; background: var(--line); transition: filter .2s; }
+.index a:hover .thumb, .index a:focus-visible .thumb { filter: brightness(1.35); }
+
+/* the light, and the man after it */
+html, body { overflow-x: clip; }
+.track { position: sticky; bottom: 0; z-index: 1; flex: none; height: var(--him); margin-top: 2rem; pointer-events: none; view-transition-name: track; }
+.track::before { content: ""; position: absolute; inset: calc(var(--him) * -.33) -1.25rem 0; background: linear-gradient(transparent, rgb(3 5 11 / .95) 34%, var(--night) 48%); } /* words fade out behind him */
+.track canvas { position: absolute; left: 0; bottom: calc(var(--him) * -.05); width: var(--him); height: var(--him); opacity: 0; will-change: transform; }
+.track .glow { position: absolute; left: -190px; bottom: 0; width: 380px; height: 110px; opacity: 0; will-change: transform; background: radial-gradient(50% 100% at 50% 100%, rgb(240 140 40 / .15), rgb(200 90 30 / .05) 45%, transparent 72%); }
+.track .glow::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.lit .track canvas, .lit .track .glow, .lit .spark { opacity: 1; transition: opacity .5s; }
+/* the background: a real-looking night sky, far stars and near stars, fading out toward the ground he runs on */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky::before { content: ""; position: absolute; inset: 0; opacity: .5; background: url(/sky.webp) 60% 30% / cover; } /* how bright the sky is */
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; } /* how bright the stars are */
+.sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--night) 80%); }
+@media (max-aspect-ratio: 4/5) { .sky::before { background-image: url(/sky-tall.webp); } }
+.piece .sky, .about .sky { opacity: .7; } /* quieter where people read */
+.aura { position: fixed; z-index: 1; left: -260px; top: -260px; width: 520px; height: 520px; opacity: 0; pointer-events: none; will-change: transform; background: radial-gradient(closest-side, rgb(255 150 60 / .055), rgb(255 130 50 / .022) 40%, rgb(255 120 50 / .006) 70%, transparent); }
+.lit .aura { opacity: 1; transition: opacity .8s; }
+.lit .aura.near { opacity: .45; } /* beside him his own glow is enough */
+.head .art { -webkit-mask: linear-gradient(90deg, transparent 4%, #000 42%, #000 90%, transparent), linear-gradient(transparent, #000 22%, #000 78%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } /* pictures melt into the sky */
+.spark { z-index: 2; position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; }
+.spark b { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 9px 1px rgb(255 170 50 / .5); view-transition-name: spark; }
+
+.rows { margin-top: 1.2rem; border-bottom: 1px solid var(--line); }
+.rows a { display: grid; grid-template-columns: 80px 1fr auto; gap: 1.2rem; align-items: center; padding-block: .32rem; border-top: 1px solid var(--line); text-decoration: none; }
+.rows b { font-weight: 550; font-size: 1.1875rem; line-height: 1.25; }
+.art { display: block; border-radius: 3px; }
+.blank { width: 80px; height: 45px; background: var(--line); }
+.rows .art { filter: brightness(.95); transition: filter .2s; }
+.rows a:hover .art, .rows a:focus-visible .art { filter: brightness(1.3); }
+
+.head { display: flex; justify-content: space-between; align-items: center; gap: 2rem 3rem; margin-bottom: 1.8rem; }
+.head .when { margin-top: .5rem; }
+.prose { max-width: 41rem; }
+.prose > * + * { margin-top: 1.05em; }
+.prose h5 { font-size: 1.1rem; margin-top: 1.6em; }
+.prose ul { list-style: disc; }
+.prose ul, .prose ol { padding-left: 1.15rem; }
+.prose li + li { margin-top: .35em; }
+.prose li::marker { color: var(--gold); }
+.prose hr { border: 0; height: 1px; background: var(--line); margin-block: 2em; }
+.prose a { overflow-wrap: break-word; }
+.about h1 { margin-bottom: 1.4rem; }
+.about main { position: relative; }
+.me-head img { position: absolute; right: 0; top: 0; width: 240px; height: 240px; border-radius: 4px; filter: saturate(.85) brightness(.9); }
+.next { margin-top: 3rem; }
+.next p { margin-top: .4rem; }
+
+
+/* short laptop screens: smaller squares, so the front page still fits */
+@media (max-height: 899px) and (min-width: 761px) { .thumb { width: 48px; height: 48px; } .front main { padding-top: .5rem; } .track { margin-top: 0; } }
+@media (max-height: 780px) and (min-width: 761px) { .thumb { width: 42px; height: 42px; } .front main { padding-top: .5rem; } .track { margin-top: 0; } }
+
+@media (max-width: 1020px) { /* no room beside the words: the photo sits next to the title */
+  .me-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+  .me-head h1 { margin: 0; }
+  .me-head img { position: static; width: clamp(120px, 20vw, 180px); height: clamp(120px, 20vw, 180px); }
+}
+
+/* phones */
+@media (max-width: 760px) {
+  :root { --him: 78px; }
+  .aura { left: -180px; top: -180px; width: 360px; height: 360px; }
+  body { padding-inline: 1.25rem; }
+  .bar { flex-wrap: nowrap; gap: 1rem; padding-block: .5rem 1.2rem; font-size: 1rem; }
+  .bar nav { gap: 1.1rem; }
+  .bar a, .end a { padding-block: .6rem; }
+  .track { margin-top: 1rem; }
+  .front main { grid-template-columns: 1fr; grid-template-rows: auto auto; row-gap: 1.5rem; padding-top: 1.6rem; }
+  .front .who { grid-row: 1; }
+  .front .who p { font-size: 1.0625rem; }
+  .front .who .more { margin-top: .5rem; }
+  .front .who .more a { display: inline-block; padding-block: .3rem; }
+  .front .index { grid-template-columns: 1fr 1.22fr; gap: .9rem; } /* side by side, so portfolio and blog count the same */
+  .index h2 { margin-bottom: .4rem; }
+  .index li a { gap: .55rem; min-height: 42px; padding-block: 2px; font-size: .9375rem; font-stretch: 87%; line-height: 1.2; }
+  .thumb { width: 36px; height: 36px; }
+  .rows a { grid-template-columns: 84px 1fr; gap: .1rem 1rem; }
+  .rows .art { width: 84px; height: auto; grid-row: span 2; }
+  .rows b { align-self: end; font-size: 1.0625rem; }
+  .rows time, .rows span { align-self: start; font-size: .875rem; }
+  .head { flex-direction: column-reverse; align-items: stretch; gap: 1rem; margin-bottom: 1.4rem; }
+  .head .art { width: 100%; height: auto; }
+  .next a { display: inline-block; padding-block: .3rem; }
+  .end { gap: 0 2rem; padding-block: .5rem 1rem; }
+}
+
+/* moving between pages: a short fade, while he stays where he is */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  /* one man, one light: show only the live ones, never the old page's picture of them */
+  ::view-transition-old(track), ::view-transition-old(spark) { display: none; }
+  ::view-transition-new(track), ::view-transition-new(spark) { animation: none; }
+  ::view-transition { pointer-events: none; } /* the light keeps following while pages change */
+  ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+}
